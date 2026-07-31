@@ -1,0 +1,48 @@
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  background: #fff;
+}
+
+.task-item.completed {
+  opacity: 0.55;
+}
+
+.task-item.completed h4 {
+  text-decoration: line-through;
+}
+
+.task-content {
+  flex: 1;
+}
+
+.task-content h4 {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+}
+
+.task-content p {
+  margin: 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.delete-btn {
+  background: none;
+  border: 1px solid #d33;
+  color: #d33;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.delete-btn:hover {
+  background: #d33;
+  color: #fff;
+}

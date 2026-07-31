@@ -1,0 +1,9 @@
+.task-list-container {
+  max-width: 500px;
+  margin: 40px auto;
+  font-family: system-ui, sans-serif;
+}
+
+.error {
+  color: #d33;
+}

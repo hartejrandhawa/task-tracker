@@ -1,0 +1,7 @@
+<nav class="top-nav">
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">All Tasks</a>
+  <a routerLink="/completed" routerLinkActive="active">Completed</a>
+</nav>
+
+<!-- Whichever component matches the current route renders here -->
+<router-outlet></router-outlet>

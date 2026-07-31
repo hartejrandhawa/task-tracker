@@ -1,0 +1,20 @@
+.top-nav {
+  display: flex;
+  gap: 20px;
+  padding: 16px 40px;
+  background: #1e293b;
+  font-family: system-ui, sans-serif;
+}
+
+.top-nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.top-nav a.active {
+  background: #2563eb;
+  color: white;
+}

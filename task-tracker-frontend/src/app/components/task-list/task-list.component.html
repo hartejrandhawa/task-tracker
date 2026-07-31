@@ -1,0 +1,27 @@
+<div class="task-list-container">
+  <h2>My Tasks ({{ activeTasks.length }} active)</h2>
+
+  <app-add-task-form (add)="onAddTask($event)"></app-add-task-form>
+
+  <!-- *ngIf here acts like a conditional render in React (condition && <X/>) -->
+  <p *ngIf="loading">Loading tasks...</p>
+  <p *ngIf="error" class="error">{{ error }}</p>
+
+  <!--
+    *ngFor is Angular's list-rendering directive - the equivalent of
+    tasks.map(task => <TaskItem key={task._id} .../>) in React.
+    `trackBy` tells Angular how to identify each item across re-renders
+    (using the Mongo _id), so it doesn't destroy/recreate the DOM node
+    for every task every time the list updates - this is directly
+    analogous to why React wants a stable `key` prop.
+  -->
+  <div *ngFor="let task of tasks; trackBy: trackById">
+    <app-task-item
+      [task]="task"
+      (toggle)="onToggleTask($event)"
+      (remove)="onDeleteTask($event)"
+    ></app-task-item>
+  </div>
+
+  <p *ngIf="!loading && tasks.length === 0">No tasks yet. Add one above!</p>
+</div>

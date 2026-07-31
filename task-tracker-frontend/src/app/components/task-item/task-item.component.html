@@ -1,0 +1,20 @@
+<!--
+  *ngIf and property/event bindings are Angular's template syntax.
+  [class.completed] is a "class binding" - it conditionally adds the
+  "completed" CSS class based on a boolean, similar to a conditional
+  className in React, just written directly in the template instead of JS.
+-->
+<div class="task-item" [class.completed]="task.completed">
+  <input
+    type="checkbox"
+    [checked]="task.completed"
+    (change)="onToggleClick()"
+  />
+
+  <div class="task-content">
+    <h4>{{ task.title }}</h4>
+    <p *ngIf="task.description">{{ task.description }}</p>
+  </div>
+
+  <button class="delete-btn" (click)="onDeleteClick()">Delete</button>
+</div>

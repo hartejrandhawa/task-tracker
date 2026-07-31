@@ -1,0 +1,16 @@
+<form class="add-task-form" (ngSubmit)="onSubmit()">
+  <input
+    type="text"
+    placeholder="Task title"
+    [(ngModel)]="title"
+    name="title"
+    required
+  />
+  <input
+    type="text"
+    placeholder="Description (optional)"
+    [(ngModel)]="description"
+    name="description"
+  />
+  <button type="submit">Add Task</button>
+</form>
