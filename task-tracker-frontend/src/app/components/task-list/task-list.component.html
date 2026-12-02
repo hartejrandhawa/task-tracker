@@ -46,6 +46,7 @@
         <app-task-item
           [task]="task"
           (toggle)="store.toggle($event)"
+          (edit)="store.rename($event.task, $event.title)"
           (remove)="store.remove($event)"
         ></app-task-item>
       </li>

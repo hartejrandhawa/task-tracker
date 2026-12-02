@@ -106,3 +106,15 @@
     opacity: 1;
   }
 }
+
+.edit-input {
+  width: 100%;
+  margin: -4px 0 -3px -8px;
+  padding: 3px 8px;
+  border: 1px solid var(--focus);
+  border-radius: 6px;
+  background: var(--sheet);
+  font-weight: 600;
+  line-height: 1.4;
+  outline: none;
+}
