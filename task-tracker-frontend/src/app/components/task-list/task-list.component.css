@@ -1,9 +1,21 @@
-.task-list-container {
-  max-width: 500px;
-  margin: 40px auto;
-  font-family: system-ui, sans-serif;
+.progress {
+  height: 6px;
+  margin-top: 16px;
+  border-radius: 999px;
+  background: var(--rule);
+  overflow: hidden;
 }
 
-.error {
-  color: #d33;
+/* Same highlighter yellow that crosses off finished tasks */
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--marker-solid);
+  transition: width 0.4s ease;
+}
+
+app-add-task-form {
+  display: block;
+  border-bottom: 1px solid var(--rule);
 }

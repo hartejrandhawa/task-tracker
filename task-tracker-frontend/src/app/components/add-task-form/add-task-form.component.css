@@ -1,27 +1,56 @@
 .add-task-form {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  padding: 16px 16px 12px 20px;
 }
 
 .add-task-form input {
-  flex: 1;
-  padding: 8px 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 14px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  outline: none;
 }
 
-.add-task-form button {
-  padding: 8px 16px;
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
+.title-input {
+  grid-column: 1;
+  font-size: 1.125rem;
+  font-weight: 600;
+  padding: 6px 0;
 }
 
-.add-task-form button:hover {
-  background: #1d4ed8;
+.note-input {
+  grid-column: 1;
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+  padding: 2px 0;
+}
+
+.add-task-form input::placeholder {
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+
+/* The button sits after both inputs in the DOM (so Tab goes title -> note
+   -> button), but the grid places it top-right next to the title. */
+.add-task-form .btn {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* The whole form lights up when either input has keyboard focus */
+.add-task-form:focus-within {
+  box-shadow: inset 3px 0 0 var(--focus);
+}
+
+@media (max-width: 480px) {
+  .add-task-form {
+    grid-template-columns: 1fr;
+  }
+
+  .add-task-form .btn {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 8px;
+  }
 }

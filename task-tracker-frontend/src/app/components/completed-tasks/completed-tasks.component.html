@@ -1,8 +1,42 @@
-<div class="completed-container">
-  <h2>Completed Tasks</h2>
-  <p *ngIf="loading">Loading...</p>
-  <ul *ngIf="!loading">
-    <li *ngFor="let task of completedTasks">{{ task.title }}</li>
-  </ul>
-  <p *ngIf="!loading && completedTasks.length === 0">Nothing completed yet.</p>
-</div>
+<section>
+  <header class="page-head page-head-row">
+    <div>
+      <h1>Completed</h1>
+      <p class="summary">Everything you've crossed off. Uncheck a task to put it back on your list.</p>
+    </div>
+
+    <div class="clear" *ngIf="store.completedTasks().length > 0">
+      <button type="button" class="btn btn-quiet" *ngIf="confirmingClear" (click)="confirmingClear = false">Cancel</button>
+      <button type="button" class="btn" [class.btn-danger]="confirmingClear" (click)="clearCompleted()">
+        {{ confirmingClear ? confirmLabel : 'Clear completed' }}
+      </button>
+    </div>
+  </header>
+
+  <div class="banner" role="alert" *ngIf="store.error()">
+    <p>{{ store.error() }}</p>
+    <button type="button" class="btn btn-quiet" (click)="store.load()">Retry</button>
+  </div>
+
+  <div class="sheet">
+    <div *ngIf="store.loading() && !store.loaded()" aria-label="Loading tasks">
+      <div class="skeleton" *ngFor="let row of [1, 2]"><span></span><span></span></div>
+    </div>
+
+    <ul class="rows" *ngIf="store.completedTasks().length > 0">
+      <li *ngFor="let task of store.completedTasks(); trackBy: trackById">
+        <app-task-item
+          [task]="task"
+          (toggle)="store.toggle($event)"
+          (edit)="store.rename($event.task, $event.title)"
+          (remove)="store.remove($event)"
+        ></app-task-item>
+      </li>
+    </ul>
+
+    <div class="empty" *ngIf="store.loaded() && store.completedTasks().length === 0">
+      <strong>Nothing crossed off yet</strong>
+      <p>Check off a task and it will show up here.</p>
+    </div>
+  </div>
+</section>
