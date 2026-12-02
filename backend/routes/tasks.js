@@ -22,12 +22,16 @@ function pickEditable(body = {}) {
 }
 
 // Turns errors into the right status code. A Mongoose ValidationError
-// (e.g. title too long) is the client's fault -> 400. Anything else is
+// (e.g. title too long) or CastError (e.g. completed: "banana", which can't
+// become a Boolean) is the client's fault -> 400. Anything else is
 // unexpected -> 500.
 function handleError(res, err, fallbackMessage) {
   if (err instanceof mongoose.Error.ValidationError) {
     const message = Object.values(err.errors)[0]?.message || 'Invalid task';
     return res.status(400).json({ error: message });
+  }
+  if (err instanceof mongoose.Error.CastError) {
+    return res.status(400).json({ error: `Invalid value for ${err.path}` });
   }
   res.status(500).json({ error: fallbackMessage, details: err.message });
 }

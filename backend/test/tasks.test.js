@@ -108,6 +108,13 @@ test('PATCH rejects an empty title', async () => {
   assert.equal((await api('PATCH', `/${task._id}`, { title: '  ' })).status, 400);
 });
 
+test('PATCH rejects a value of the wrong type with 400', async () => {
+  const { body: task } = await api('POST', '', { title: 'Typed' });
+  const res = await api('PATCH', `/${task._id}`, { completed: 'banana' });
+  assert.equal(res.status, 400);
+  assert.match(res.body.error, /completed/);
+});
+
 test('DELETE /:id removes a task, then 404s', async () => {
   const { body: task } = await api('POST', '', { title: 'Temp' });
   assert.equal((await api('DELETE', `/${task._id}`)).status, 204);
