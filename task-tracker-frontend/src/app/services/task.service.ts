@@ -52,4 +52,11 @@ export class TaskService {
   deleteTask(id: string): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
+
+  // `params` builds the query string for us: DELETE /api/tasks?completed=true
+  clearCompleted(): Observable<{ deleted: number }> {
+    return this.http.delete<{ deleted: number }>(this.apiUrl, {
+      params: { completed: 'true' }
+    });
+  }
 }

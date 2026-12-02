@@ -4,6 +4,7 @@
     placeholder="Task title"
     [(ngModel)]="title"
     name="title"
+    maxlength="200"
     required
   />
   <input
@@ -11,6 +12,9 @@
     placeholder="Description (optional)"
     [(ngModel)]="description"
     name="description"
+    maxlength="1000"
   />
-  <button type="submit">Add Task</button>
+  <!-- [disabled] is a PROPERTY binding: it keeps the button disabled while
+       the title is blank, re-evaluated on every keystroke. -->
+  <button type="submit" [disabled]="!title.trim()">Add Task</button>
 </form>

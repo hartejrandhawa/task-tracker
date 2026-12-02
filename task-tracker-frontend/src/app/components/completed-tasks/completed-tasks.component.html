@@ -1,8 +1,8 @@
 <div class="completed-container">
   <h2>Completed Tasks</h2>
-  <p *ngIf="loading">Loading...</p>
-  <ul *ngIf="!loading">
-    <li *ngFor="let task of completedTasks">{{ task.title }}</li>
+  <p *ngIf="store.loading() && !store.loaded()">Loading...</p>
+  <ul *ngIf="store.loaded()">
+    <li *ngFor="let task of store.completedTasks()">{{ task.title }}</li>
   </ul>
-  <p *ngIf="!loading && completedTasks.length === 0">Nothing completed yet.</p>
+  <p *ngIf="store.loaded() && store.completedTasks().length === 0">Nothing completed yet.</p>
 </div>

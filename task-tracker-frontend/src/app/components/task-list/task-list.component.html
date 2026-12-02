@@ -1,11 +1,15 @@
 <div class="task-list-container">
-  <h2>My Tasks ({{ activeTasks.length }} active)</h2>
+  <h2>My Tasks ({{ store.activeTasks().length }} active)</h2>
 
   <app-add-task-form (add)="onAddTask($event)"></app-add-task-form>
 
   <!-- *ngIf here acts like a conditional render in React (condition && <X/>) -->
-  <p *ngIf="loading">Loading tasks...</p>
-  <p *ngIf="error" class="error">{{ error }}</p>
+  <p *ngIf="store.loading() && !store.loaded()">Loading tasks...</p>
+  <p *ngIf="store.error()" class="error">
+    {{ store.error() }}
+    <button type="button" (click)="store.load()">Retry</button>
+    <button type="button" (click)="store.dismissError()">Dismiss</button>
+  </p>
 
   <!--
     *ngFor is Angular's list-rendering directive - the equivalent of
@@ -15,13 +19,13 @@
     for every task every time the list updates - this is directly
     analogous to why React wants a stable `key` prop.
   -->
-  <div *ngFor="let task of tasks; trackBy: trackById">
+  <div *ngFor="let task of store.tasks(); trackBy: trackById">
     <app-task-item
       [task]="task"
-      (toggle)="onToggleTask($event)"
-      (remove)="onDeleteTask($event)"
+      (toggle)="store.toggle($event)"
+      (remove)="store.remove($event)"
     ></app-task-item>
   </div>
 
-  <p *ngIf="!loading && tasks.length === 0">No tasks yet. Add one above!</p>
+  <p *ngIf="store.loaded() && store.tasks().length === 0">No tasks yet. Add one above!</p>
 </div>
