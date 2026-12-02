@@ -9,12 +9,17 @@ const taskSchema = new mongoose.Schema(
   {
     title: {
       type: String,
-      required: true,
-      trim: true
+      required: [true, 'Title is required'],
+      trim: true,
+      // Validation lives on the schema so EVERY write path (create, update)
+      // gets the same rules - the routes don't each have to remember them.
+      maxlength: [200, 'Title must be 200 characters or fewer']
     },
     description: {
       type: String,
-      default: ''
+      default: '',
+      trim: true,
+      maxlength: [1000, 'Description must be 1000 characters or fewer']
     },
     completed: {
       type: Boolean,
