@@ -1,5 +1,3 @@
-.completed-container {
-  max-width: 500px;
-  margin: 40px auto;
-  font-family: system-ui, sans-serif;
+.done-list li {
+  padding: 14px 20px;
 }

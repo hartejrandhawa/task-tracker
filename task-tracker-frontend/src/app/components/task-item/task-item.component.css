@@ -1,48 +1,108 @@
-.task-item {
+.task {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  margin-bottom: 8px;
-  background: #fff;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 12px 16px 20px;
 }
 
-.task-item.completed {
-  opacity: 0.55;
-}
-
-.task-item.completed h4 {
-  text-decoration: line-through;
-}
-
-.task-content {
-  flex: 1;
-}
-
-.task-content h4 {
-  margin: 0 0 4px 0;
-  font-size: 15px;
-}
-
-.task-content p {
-  margin: 0;
-  font-size: 13px;
-  color: #666;
-}
-
-.delete-btn {
-  background: none;
-  border: 1px solid #d33;
-  color: #d33;
-  border-radius: 6px;
-  padding: 4px 10px;
+/* Native checkbox restyled: keeps keyboard + screen reader behavior for free */
+.check {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  border: 2px solid var(--ink-faint);
+  border-radius: 50%;
   cursor: pointer;
-  font-size: 13px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.delete-btn:hover {
-  background: #d33;
-  color: #fff;
+.check:hover {
+  border-color: var(--ink);
+}
+
+.check::after {
+  content: '';
+  width: 6px;
+  height: 11px;
+  margin-top: -2px;
+  border: solid var(--sheet);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.2s ease;
+}
+
+.check:checked {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.check:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.body p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* The highlighter: a background gradient that grows from 0% to 100% wide
+   when the task is completed, like dragging a marker across the line. */
+.mark {
+  background-image: linear-gradient(var(--marker), var(--marker));
+  background-repeat: no-repeat;
+  background-position: 0 70%;
+  background-size: 0% 0.6em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size 0.45s cubic-bezier(0.3, 0.7, 0.2, 1), color 0.3s ease;
+}
+
+.is-done .mark {
+  background-size: 100% 0.6em;
+  color: var(--ink-muted);
+}
+
+.note {
+  margin-top: 2px !important;
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+}
+
+.meta {
+  margin-top: 6px !important;
+  color: var(--ink-faint);
+  font-size: 0.8125rem;
+}
+
+.actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+/* Reveal actions on hover or keyboard focus; always show on touch screens */
+.task:hover .actions,
+.task:focus-within .actions {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .actions {
+    opacity: 1;
+  }
 }

@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Task } from '../../models/task.model';
+import { RelativeTimePipe } from '../../pipes/relative-time.pipe';
 
 // This is a "dumb"/presentational component: it doesn't know how to fetch
 // or save data itself. It just displays a Task and tells its PARENT
@@ -13,7 +14,7 @@ import { Task } from '../../models/task.model';
 @Component({
   selector: 'app-task-item',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RelativeTimePipe],
   templateUrl: './task-item.component.html',
   styleUrl: './task-item.component.css'
 })

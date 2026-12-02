@@ -1,8 +1,21 @@
-<div class="completed-container">
-  <h2>Completed Tasks</h2>
-  <p *ngIf="store.loading() && !store.loaded()">Loading...</p>
-  <ul *ngIf="store.loaded()">
-    <li *ngFor="let task of store.completedTasks()">{{ task.title }}</li>
-  </ul>
-  <p *ngIf="store.loaded() && store.completedTasks().length === 0">Nothing completed yet.</p>
-</div>
+<section>
+  <header class="page-head">
+    <h1>Completed</h1>
+    <p class="summary">Everything you've crossed off.</p>
+  </header>
+
+  <div class="sheet">
+    <div *ngIf="store.loading() && !store.loaded()" aria-label="Loading tasks">
+      <div class="skeleton" *ngFor="let row of [1, 2]"><span></span><span></span></div>
+    </div>
+
+    <ul class="rows done-list" *ngIf="store.completedTasks().length > 0">
+      <li *ngFor="let task of store.completedTasks()">{{ task.title }}</li>
+    </ul>
+
+    <div class="empty" *ngIf="store.loaded() && store.completedTasks().length === 0">
+      <strong>Nothing crossed off yet</strong>
+      <p>Check off a task and it will show up here.</p>
+    </div>
+  </div>
+</section>

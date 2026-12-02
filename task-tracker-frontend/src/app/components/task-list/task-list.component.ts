@@ -31,6 +31,22 @@ export class TaskListComponent implements OnInit {
     this.store.load();
   }
 
+  // A plain getter that reads signals. Angular re-evaluates it whenever the
+  // signals it reads change, just like the template expressions themselves.
+  get summary(): string {
+    const total = this.store.tasks().length;
+    if (!this.store.loaded()) return 'Loading your list…';
+    if (total === 0) return 'Nothing on the list yet.';
+    const left = this.store.activeTasks().length;
+    const done = this.store.completedTasks().length;
+    if (left === 0) return `All ${total} done. Nice work.`;
+    return `${left} to do, ${done} done`;
+  }
+
+  get percentDone(): number {
+    return Math.round(this.store.progress() * 100);
+  }
+
   onAddTask(newTask: { title: string; description: string }): void {
     this.store.add(newTask.title, newTask.description);
   }

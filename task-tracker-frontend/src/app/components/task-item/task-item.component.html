@@ -1,20 +1,29 @@
 <!--
   *ngIf and property/event bindings are Angular's template syntax.
-  [class.completed] is a "class binding" - it conditionally adds the
-  "completed" CSS class based on a boolean, similar to a conditional
+  [class.is-done] is a "class binding" - it conditionally adds the
+  "is-done" CSS class based on a boolean, similar to a conditional
   className in React, just written directly in the template instead of JS.
 -->
-<div class="task-item" [class.completed]="task.completed">
+<div class="task" [class.is-done]="task.completed">
   <input
     type="checkbox"
+    class="check"
     [checked]="task.completed"
     (change)="onToggleClick()"
+    [attr.aria-label]="(task.completed ? 'Mark as not done: ' : 'Mark as done: ') + task.title"
   />
 
-  <div class="task-content">
-    <h4>{{ task.title }}</h4>
-    <p *ngIf="task.description">{{ task.description }}</p>
+  <div class="body">
+    <p class="title"><span class="mark">{{ task.title }}</span></p>
+    <p class="note" *ngIf="task.description">{{ task.description }}</p>
+    <p class="meta" *ngIf="task.createdAt">Added {{ task.createdAt | relativeTime }}</p>
   </div>
 
-  <button class="delete-btn" (click)="onDeleteClick()">Delete</button>
+  <div class="actions">
+    <button type="button" class="icon-btn danger" (click)="onDeleteClick()" [attr.aria-label]="'Delete ' + task.title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3" />
+      </svg>
+    </button>
+  </div>
 </div>
